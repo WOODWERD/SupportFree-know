@@ -6,7 +6,9 @@ An interactive library of 19 ways to design FDM 3D prints that need no support m
 
 ## Use it
 
-Download `index.html` and open it in a browser. There is nothing to install or build. It needs an internet connection, because it loads three.js from cdnjs and its fonts from Google Fonts.
+**[Open the library](https://woodwerd.github.io/SupportFree-know/)** in your browser. There is nothing to install.
+
+To keep your own copy, download `index.html` and open it. Either way it needs an internet connection, because it loads three.js from cdnjs and its fonts from Google Fonts.
 
 ## What is in it
 
