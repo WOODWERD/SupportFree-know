@@ -1,16 +1,14 @@
-# Support-free print library
+# Know 3D Printing
 
-An interactive library of 19 ways to design FDM 3D prints that need no support material. Pick a technique, change its sizes, and the page slices the shape and shows which areas hold themselves up, which ones bridge, and which ones hang in the air.
+Plain guides to 3D printing that you can read and try, instead of hunting through a video. Topics are added as they are worked out.
+
+**[Open the guide](https://woodwerd.github.io/know-3d-printing/)** in your browser. There is nothing to install. To keep your own copy, download the repository and open `index.html`.
+
+AI agents: start with [AGENTS.md](AGENTS.md) and [guide.json](guide.json).
+
+## First topic: printing without supports
 
 **Nothing here has been test-printed yet.** The results come from geometry alone. Print a small test piece before you rely on one.
-
-## Use it
-
-**[Open the library](https://woodwerd.github.io/SupportFree-know/)** in your browser. There is nothing to install.
-
-To keep your own copy, download `index.html` and open it. Either way it needs an internet connection, because it loads three.js from cdnjs and its fonts from Google Fonts.
-
-## What is in it
 
 - **Turn it or split it:** orientation, splitting, pins, dovetails
 - **Reshape the face:** chamfered ledges, soft edges, corners, teardrop holes, arches, stacking feet, threads
@@ -36,11 +34,15 @@ Sizes, limits and the print test log are saved in your own browser and are not s
 
 Test prints are the most useful thing to share. Open an issue with the technique, the sizes, your printer and filament, and how it came out.
 
-To add or change a technique, edit the `LIB` list in `index.html`. Each shape is a function `f(x, y, z)` that is negative inside the part and positive outside, with the print bed at `z = 0`.
+To add or change a technique, edit the `LIB` list in `support-free/library.js`, then run `node tools/build.mjs`. Each shape is a function `f(x, y, z)` that is negative inside the part and positive outside, with the print bed at `z = 0`.
+
+## Adding a topic
+
+Give it a folder with its own page, add an entry to `TOPICS` in `tools/build.mjs`, and run `node tools/build.mjs`. That writes the front page, the topic page and `guide.json`.
 
 ## Credits
 
-Made by WOODWERD with Claude. Sources for the design rules are linked on the page under each technique. 3D view by [three.js](https://threejs.org) (MIT).
+Made by WOODWERD with Claude. Sources for the design rules are linked on the page under each technique. 3D view by [three.js](https://threejs.org) (MIT, in `vendor/`). Fonts: Inter and JetBrains Mono (OFL, in `fonts/`).
 
 ## License
 

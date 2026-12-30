@@ -1,0 +1,45 @@
+<p class="crumb"><a href="../">← All topics</a></p>
+<div class="lib">
+<aside><h2 class="h">Printing without supports</h2>
+<p class="lede">Nineteen ways to shape, turn, split or bridge a part so it prints with no support. Change the sizes and the page checks every layer.</p>
+<select id="pick" aria-label="Technique"></select><nav id="nav" aria-label="Techniques"></nav></aside>
+<main>
+<div class="how" style="margin:0 0 18px"><b>Not test-printed</b><p>Every result here comes from geometry alone. Print a small test piece before you rely on one.</p></div>
+<dl class="strip"><div><dt id="cat"></dt><dd id="name"></dd></div><div><dt>Result</dt><dd id="res"></dd></div><div><dt>Longest bridge</dt><dd id="span" class="n"></dd></div><div><dt>Hanging area</dt><dd id="hang" class="n"></dd></div></dl>
+<p class="say" id="say"></p>
+<div class="vs" id="vs" role="group" aria-label="Version"></div>
+<div class="stage"><div class="view"><canvas id="gl" aria-label="3D model. Drag to turn it."></canvas>
+<div class="cams" id="cams"><button data-c="home">Start view</button><button data-c="below">From below</button><button data-c="above">From above</button><button data-c="front">Front</button></div>
+<div class="key"><span><i style="background:#6BA880"></i>Holds itself up</span><span><i style="background:#DFA700"></i>Bridge</span><span><i style="background:#E58F80"></i>May droop</span><span><i style="background:#BF1200"></i>Hangs in the air</span></div></div>
+<div class="ctl" id="ctl"></div>
+<div class="layer"><button id="play">Print it</button><div><canvas id="bar"></canvas><input type="range" id="lay" min="1" step="1" aria-label="Print height"></div><output id="layo"></output></div></div>
+<div class="cols"><section><h3>What the check found</h3><ul class="find" id="find" aria-live="polite"></ul>
+<h3 style="margin-top:26px">How to design it</h3><ul class="rules" id="rules"></ul></section>
+<section><div class="row"><h3>Fusion parameters</h3><button id="copy">Copy</button></div><pre id="fus"></pre><p class="src" id="src"></p></section></div>
+
+<h2>Find one by what you are making</h2><div class="chips" id="chips"></div><div class="grid" id="grid"></div>
+
+<h2>Your printer limits</h2>
+<div class="lim"><label class="s" for="lim"><span>Steepest overhang <output id="limo"></output></span><input type="range" id="lim" min="30" max="75" step="1"><small id="lims"></small></label>
+<label class="s" for="br"><span>Longest bridge <output id="bro"></output></span><input type="range" id="br" min="3" max="30" step="1"><small>10 mm is the usual rule for PLA and PETG. Stay under 5 mm where the face shows.</small></label>
+<div><label for="layerh">Layer height</label><select id="layerh"><option value="0.12">0.12 mm</option><option value="0.2">0.20 mm</option><option value="0.28">0.28 mm</option></select><small>Thinner layers take smaller steps, so slopes improve.</small></div></div>
+
+<h2>Print test log <span id="logn"></span></h2>
+<p style="margin-top:0">Printed one? Record how it went. The sizes on screen are saved with it, in this browser only.</p>
+<form id="lf"><select id="lres" aria-label="Result"><option>Worked</option><option>Usable</option><option>Failed</option></select><input id="lnote" aria-label="Note" placeholder="Filament, settings, what you saw" maxlength="400"><button type="submit">Save this test</button></form>
+<p id="lmsg" class="note" style="border:0;margin:6px 0 0;padding:0" role="status"></p><ul id="logs"></ul>
+
+<h2 id="slicer">Slicer settings that help <span>checked 21 Dec 2026</span></h2>
+<table class="tb"><thead><tr><th>Setting</th><th>What it does for you</th><th>Where</th></tr></thead><tbody>
+<tr><th>Supports off</th><td>With supports on, Bambu’s stock profiles also put them under bridges, because their maximum bridge length is set to 0. Turn supports off for a part designed this way.</td><td>Bambu Studio, Orca</td></tr>
+<tr><th>Threshold angle</th><td>Measured as slope from horizontal. The default of 30° leaves your 45° faces alone. Handy as a checker: turn supports on, look at the preview, turn them off again.</td><td>Bambu Studio, Orca</td></tr>
+<tr><th>Bridge counterbore holes</th><td>Adds the two-step bridges or a skin for you. Look at the preview before you trust it.</td><td>Bambu Studio 2.8 and later, Orca</td></tr>
+<tr><th>Thick bridges</th><td>Lays round strands the width of the nozzle. They reach further but look rougher.</td><td>Bambu Studio, Orca</td></tr>
+<tr><th>Slow down for overhangs, more fan</th><td>Both help steep faces. A slightly cooler nozzle does too.</td><td>Bambu Studio, Orca</td></tr>
+<tr><th>Elephant foot compensation</th><td>Trims first-layer flare that welds print-in-place gaps. Bambu’s 0.2 mm profile uses 0.15 mm.</td><td>Bambu Studio, Orca</td></tr>
+<tr><th>Make overhangs printable</th><td>Fills under steep faces with cones. It changes the shape of your part, so a chamfer you drew is better. Not found in Bambu Studio’s settings.</td><td>Orca only</td></tr>
+<tr><th>Wave bridges</th><td>New toolpath that grows a flat ledge out from the wall, up to 90° with no support. It is in Orca’s development code and not in release 2.5.4. Treat it as an experiment.</td><td>Orca nightly builds, WaveOverhangs fork</td></tr>
+</tbody></table>
+<p class="src">Sources: <a href="https://wiki.bambulab.com/en/software/bambu-studio/support">Bambu supports</a>, <a href="https://wiki.bambulab.com/en/software/bambu-studio/parameter/bridge">Bambu bridges</a>, <a href="https://wiki.bambulab.com/en/filament-acc/filament/print-quality/overhang">Bambu overhangs</a>, <a href="https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/PrintConfig.cpp">Bambu Studio settings code</a>, <a href="https://forum.bambulab.com/t/bridge-counterbore-holes-not-working-properly/257493">counterbore bug report</a>, <a href="https://www.orcaslicer.com/wiki/print_settings/quality/quality_settings_bridging">Orca bridging</a>, <a href="https://www.orcaslicer.com/wiki/print_settings/quality/quality_settings_overhangs">Orca overhangs</a>, <a href="https://hackaday.com/2026/04/28/new-slicer-enables-horizontal-overhangs-without-support/">Hackaday on wave overhangs</a>.</p>
+<p class="note">How the check works: each shape is cut into layers, and each layer is compared with the one below. A face passes if it stays inside your slope limit, or if it can stretch between two solid edges inside your bridge limit. It does not model cooling, filament or speed, so it tells you where to look and a small test piece gives the final answer.</p>
+</main></div>

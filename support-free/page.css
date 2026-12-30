@@ -1,0 +1,120 @@
+:root{--good:#036E35;--bad:#a8281e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--good:#6cc58f;--bad:#ff8f85}}
+:root[data-theme=dark]{--good:#6cc58f;--bad:#ff8f85}
+.lib,.lib *{min-width:0}
+.lib{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;padding:0}
+.lib aside{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:thin}
+.lib h3{font-weight:500;font-size:14px;color:var(--ink);margin:0 0 8px}
+.lib h3::before{content:"";display:inline-block;width:14px;height:2px;background:var(--accent);margin-right:8px;vertical-align:middle}
+.lib h2{font-weight:500;font-size:20px;border-bottom:1px solid var(--ink);padding-bottom:7px;margin:44px 0 16px;display:flex;justify-content:space-between;gap:12px}
+.lib h2 span{font:400 13px JetBrains Mono,monospace;color:var(--soft);}
+.lib .lede{color:var(--soft);margin:0 0 16px}
+.lib nav b{display:block;font-weight:500;font-size:13px;color:var(--soft);margin:16px 0 4px}
+.lib nav a{display:block;padding:6px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.lib nav a:hover,.lib nav a.on{box-shadow:inset 0 -2px var(--accent)}
+.lib nav a.on{font-weight:500}
+.lib #pick{display:none}
+.lib .strip{margin:0;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;padding:7px;border:1px solid var(--ink);outline:1px solid var(--ink);outline-offset:-6px;background:var(--surface)}
+.lib .strip div{padding:10px 14px;box-shadow:1px 0 var(--line)}
+.lib .strip div:last-child{box-shadow:none}
+.lib dt{font-size:13px;color:var(--soft)}
+.lib dd{margin:2px 0 0;font-weight:500}
+.lib .strip div:first-child dd{font-weight:300;font-size:22px;line-height:1.2}
+.lib dd.n{font-family:JetBrains Mono,monospace}
+.lib .ok{color:var(--good)}
+.lib .bad{color:var(--bad)}
+.lib .warn{color:var(--accent-text)}
+.lib .say{font-size:17px;line-height:1.5;max-width:66ch;margin:18px 0 14px}
+.lib button,.lib select,.lib input,.lib textarea{font:inherit;color:inherit;border-radius:8px}
+.lib button,.lib select{min-height:40px;padding:0 14px;background:var(--surface);border:1px solid var(--strong);cursor:pointer}
+.lib button:hover{border-color:var(--ink)}
+.lib button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);border-color:var(--primary)}
+.lib :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lib .vs{display:flex;flex-wrap:wrap;gap:0}
+.lib .vs button{margin:0 -1px -1px 0}
+.lib .stage{display:grid;grid-template-columns:minmax(0,1fr) 290px;border:1px solid var(--ink);margin-top:10px;background:var(--surface)}
+.lib .view{background:#F4F4F2;color:#161616;position:relative;height:clamp(330px,54vh,540px);border-right:1px solid var(--line)}
+.lib #gl{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab;display:block}
+.lib .cams{position:absolute;left:10px;top:10px;display:flex;flex-wrap:wrap}
+.lib .cams button{min-height:32px;padding:0 10px;font-size:13px;margin-right:-1px;background:#F4F4F2e0;color:#161616;border-color:#82827E}
+.lib .cams button:hover{border-color:#161616}
+.lib .key{color:#3A3A38!important;position:absolute;left:12px;right:12px;bottom:10px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--soft);pointer-events:none}
+.lib .key i{display:inline-block;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
+.lib .ctl{padding:16px;display:flex;flex-direction:column;gap:14px}
+.lib label.s{display:block}
+.lib label.s span{display:flex;justify-content:space-between;gap:8px}
+.lib label.s output{font:500 14px JetBrains Mono,monospace}
+.lib input[type=range]{width:100%;height:26px;margin:0;accent-color:var(--ink);cursor:pointer;display:block}
+.lib .layer{grid-column:1/-1;border-top:1px solid var(--ink);padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) 160px;gap:14px;align-items:center}
+.lib .layer canvas{display:block;width:calc(100% - 16px);height:16px;margin:0 8px;background:#d2d2ce}
+.lib .layer output{font:500 13px JetBrains Mono,monospace;text-align:right}
+.lib .find{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.lib .find li{border-bottom:1px solid var(--line);padding:9px 0;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.lib .find button{min-height:32px;font-size:13px;flex:none}
+.lib .cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;margin-top:26px}
+.lib .rules{margin:0;padding:0;list-style:none;border-top:1.5px solid var(--ink)}
+.lib .rules li{border-bottom:1px solid var(--line);padding:9px 0}
+.lib .how{display:grid;grid-template-columns:110px minmax(0,1fr);border:1px solid var(--ink);margin-top:18px}
+.lib .how b{font-weight:500;font-size:13px;color:var(--accent-text);padding:12px;border-right:1px solid var(--line)}
+.lib .how p{margin:0;padding:11px 14px}
+.lib pre{margin:0;background:var(--primary);color:var(--on-primary);padding:14px;font:13px/1.6 JetBrains Mono,monospace;overflow-x:auto}
+.lib .row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px}
+.lib .row h3{margin:0}
+.lib .src{font-size:13px;margin:14px 0 0;color:var(--soft)}
+.lib .src a,.lib .tb a,.lib .note a{color:var(--ink)}
+.lib .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.lib .chips button{min-height:36px}
+.lib .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:14px}
+.lib .card{padding:0;text-align:left;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--surface);min-height:0;justify-content:flex-start}
+.lib .card canvas{width:100%;aspect-ratio:4/3;display:block;border-bottom:1px solid var(--line)}
+.lib .card span{padding:9px 12px;display:block}
+.lib .card strong{font-weight:500;display:block}
+.lib .card small{font-size:13px;color:var(--soft)}
+.lib .card[hidden]{display:none}
+.lib .card.on{border-color:var(--ink);box-shadow:inset 0 -3px var(--accent)}
+.lib .lim{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border:1px solid var(--ink);background:var(--surface);padding:16px}
+.lib .lim small{color:var(--soft);font-size:13px;display:block;margin-top:4px}
+.lib #layerh{width:100%;margin-top:5px}
+.lib table{border-collapse:collapse;width:100%;border-top:1.5px solid var(--ink)}
+.lib td,.lib th{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);font-weight:400}
+.lib thead th{font-size:13px;color:var(--soft)}
+.lib tbody th{font-weight:500}
+.lib form{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px}
+.lib form input{min-height:40px;font-size:16px;border:1px solid var(--strong);background:var(--surface);padding:0 12px}
+.lib form button[type=submit]{background:var(--primary);color:var(--on-primary)}
+.lib #logs{list-style:none;padding:0;margin:14px 0 0}
+.lib #logs li{border-bottom:1px solid var(--line);padding:9px 0;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:start}
+.lib #logs small{display:block;color:var(--soft);font:13px JetBrains Mono,monospace}
+.lib #logs button{min-height:32px;font-size:13px}
+.lib .note{font-size:13px;font-style:italic;color:var(--soft);border-top:1px solid var(--line);padding-top:10px;margin-top:20px;max-width:78ch}
+@media(max-width:1080px){.lib .stage{grid-template-columns:minmax(0,1fr)}
+.lib .view{border-right:0;border-bottom:1px solid var(--line)}
+.lib .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+}
+@media(max-width:840px){.lib{grid-template-columns:minmax(0,1fr);gap:16px}
+.lib aside{position:static;max-height:none}
+.lib nav{display:none}
+.lib #pick{display:block;width:100%;font-size:16px;min-height:44px}
+.lib .cols,.lib .lim{grid-template-columns:minmax(0,1fr)}
+.lib .strip{grid-template-columns:1fr 1fr}
+.lib .strip div:first-child{grid-column:1/-1;box-shadow:0 1px var(--line)}
+.lib button{min-height:44px}
+.lib .view{height:360px}
+}
+@media(max-width:600px){.lib .layer{grid-template-columns:auto minmax(0,1fr)}
+.lib .layer output{grid-column:1/-1;text-align:left}
+.lib form{grid-template-columns:1fr}
+.lib .how{grid-template-columns:1fr}
+.lib .how b{border:0;padding-bottom:0}
+.lib table{font-size:13px}
+.lib thead{display:none}
+.lib tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}
+.lib td,.lib tbody th{display:block;border:0;padding:2px 0}
+.lib #logs li{grid-template-columns:minmax(0,1fr) auto}
+.lib #logs li>:first-child{grid-column:1/-1}
+}
+.crumb{margin:0 0 -8px}.crumb a{display:inline-flex;align-items:center;min-height:32px;font-size:14px}
+.lib aside .h{font-size:22px;line-height:1.2;border:0;padding:0;margin:0 0 10px;display:block}
+.lib .stage,.lib .strip,.lib .how,.lib .lim,.lib .card{border-radius:8px;overflow:hidden}.lib .strip{padding:0;outline:0}
+.lib .how b{color:var(--accent-text)}
+@media (pointer:coarse){.crumb a{min-height:44px}}

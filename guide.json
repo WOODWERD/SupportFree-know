@@ -1,0 +1,447 @@
+{
+ "name": "Know 3D Printing",
+ "version": "x0.1.0",
+ "home": "https://woodwerd.github.io/know-3d-printing/",
+ "license": "MIT",
+ "topics": [
+  {
+   "id": "support-free",
+   "name": "Printing without supports",
+   "about": "19 ways to shape, turn, split or bridge a part so it needs no support material. Open one to change its sizes, step through the layers and see what holds itself up.",
+   "caution": "Not test-printed yet. The results come from geometry alone, so print a small test piece before you rely on one.",
+   "groups": [
+    {
+     "name": "Turn it or split it",
+     "items": [
+      {
+       "id": "orient",
+       "name": "Turn the part",
+       "say": "Most supports disappear by choosing a different face for the bed. Try this before changing the design.",
+       "rules": [
+        "Look for the orientation where nothing starts in mid-air, then check strength.",
+        "Layers pull apart most easily, so put the main load along the layers. On its side is the strong choice for this bracket.",
+        "Turning the part also turns its holes. Holes that end up lying on their side may want a teardrop top."
+       ],
+       "sources": [
+        {
+         "name": "UltiMaker: design for FFF",
+         "url": "https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/"
+        },
+        {
+         "name": "Hackaday: designing to remove supports",
+         "url": "https://hackaday.com/2022/12/05/designing-to-remove-supports"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#orient"
+      },
+      {
+       "id": "cavity",
+       "name": "Split a hollow part",
+       "say": "A closed hollow needs a ceiling. Give it a sloped roof, or cut the part where the overhang starts and print both halves open side up.",
+       "rules": [
+        "Splitting at the widest point turns one hard print into two easy ones.",
+        "A 45° roof keeps it one piece but costs height: half the cavity width.",
+        "Split halves need a way back together: a hinge, a sliding key, pins or glue."
+       ],
+       "sources": [
+        {
+         "name": "Hackaday: designing to remove supports",
+         "url": "https://hackaday.com/2022/12/05/designing-to-remove-supports"
+        },
+        {
+         "name": "UltiMaker: design for FFF",
+         "url": "https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#cavity"
+      },
+      {
+       "id": "pins",
+       "name": "Separate pins",
+       "say": "A part with features on both faces has no flat side to print on. Keep one face flat and add its features as small separate parts.",
+       "rules": [
+        "The holes are blind, so nothing opens through the part.",
+        "Each hole ceiling is a short bridge the width of the hole. Keep it under your bridge limit.",
+        "Chamfer both ends of the pin 0.5 mm so it starts easily and first-layer flare does not jam it."
+       ],
+       "sources": [
+        {
+         "name": "Hackaday: designing to remove supports",
+         "url": "https://hackaday.com/2022/12/05/designing-to-remove-supports"
+        },
+        {
+         "name": "MIT HTMAA 2023: clearance test",
+         "url": "https://fab.cba.mit.edu/classes/863.23/EECS/people/Group/week3/"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#pins"
+      },
+      {
+       "id": "dovetail",
+       "name": "Sliding dovetail key",
+       "say": "A slot on the bed face that widens as it goes up prints cleanly. Only its ceiling needs thought. A separate key slides in and locks two flat parts.",
+       "rules": [
+        "The slot sides lean away from the opening, so the slotted part itself has no overhang there.",
+        "A flat ceiling bridges the full slot width. Closing it with 45° chamfers leaves a 3 mm bridge, but the slot gets deeper.",
+        "The side angle matters on the key: its upper half leans outward by exactly that angle.",
+        "Leave 0.2 to 0.3 mm per side, or add about 1° of taper so it pinches at the end."
+       ],
+       "sources": [
+        {
+         "name": "Bambu forum: sliding dovetail advice",
+         "url": "https://forum.bambulab.com/t/advice-for-sliding-dovetail-joints/215922"
+        },
+        {
+         "name": "Fab Academy Singapore: X1C and MK4 tests",
+         "url": "https://fabacademy.org/2025/labs/singapore/group.assignments/wk05_group.html"
+        },
+        {
+         "name": "Bambu forum: The hidden angle",
+         "url": "https://forum.bambulab.com/t/behindtheprint-06-the-hidden-angle/263079"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#dovetail"
+      }
+     ]
+    },
+    {
+     "name": "Reshape the face",
+     "items": [
+      {
+       "id": "ledge",
+       "name": "Chamfer under a ledge",
+       "say": "The basic rule. Each layer can step out only a little past the one below, so a ledge needs a slope under it.",
+       "rules": [
+        "45° is the safe design rule. Every number on this page is measured from vertical unless it says slope.",
+        "An X1C test piece still looked decent down to a 20° slope, but design to 45° and keep the rest as margin.",
+        "Bambu Studio adds support below a 30° slope by default, so a 45° chamfer never triggers it.",
+        "Thinner layers take smaller steps, so steep faces come out better."
+       ],
+       "sources": [
+        {
+         "name": "UltiMaker: design for FFF",
+         "url": "https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/"
+        },
+        {
+         "name": "Bambu Lab wiki: support threshold angle",
+         "url": "https://wiki.bambulab.com/en/software/bambu-studio/support"
+        },
+        {
+         "name": "Fab Academy Singapore: X1C and MK4 tests",
+         "url": "https://fabacademy.org/2025/labs/singapore/group.assignments/wk05_group.html"
+        },
+        {
+         "name": "Fab Academy Chaihuo: Bambu A1 mini tests",
+         "url": "https://fabacademy.org/2025/labs/chaihuo/docs/week5/chaihuo/week05_group_assignment_3d_printer_test_en/"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#ledge"
+      },
+      {
+       "id": "edge",
+       "name": "Rounded bed edge",
+       "say": "A fillet on the bottom edge starts almost flat, so its first layers hang in the air. A chamfer, or a chamfer that turns into the fillet, keeps the soft look.",
+       "rules": [
+        "The chamfer-into-fillet starts 0.59 × R in from the edge and meets the curve at 45°. It reads as a full round.",
+        "A small 0.5 mm chamfer on every bed edge also hides first-layer flare.",
+        "Edges that face up can be any round you like."
+       ],
+       "sources": [
+        {
+         "name": "StarFish Medical: chamfer into fillet",
+         "url": "https://starfishmedical.com/?p=11797"
+        },
+        {
+         "name": "Prusa: modeling with printing in mind",
+         "url": "https://help.prusa3d.com/en/article/modeling-with-3d-printing-in-mind_164135/"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#edge"
+      },
+      {
+       "id": "corner",
+       "name": "Corners lean further",
+       "say": "Where two sloped faces meet at a sharp corner, the corner itself leans further than either face. A safe chamfer can fail only at its corners.",
+       "rules": [
+        "At a square corner a 45° face becomes about 55°, and 40° becomes 50°.",
+        "Round the vertical corner first and run one chamfer around the whole loop. The lean then stays the same all the way round.",
+        "If the corner must stay sharp, draw the faces at 35° to keep the corner under 45°."
+       ],
+       "sources": [
+        {
+         "name": "Bambu forum: The hidden angle",
+         "url": "https://forum.bambulab.com/t/behindtheprint-06-the-hidden-angle/263079"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#corner"
+      },
+      {
+       "id": "teardrop",
+       "name": "Hole through a wall",
+       "say": "A hole lying on its side has a ceiling. Give it a 45° point, or cut that point flat, and it closes itself.",
+       "rules": [
+        "Up to about 5 mm a plain round hole is fine. Above that the top droops.",
+        "The teardrop keeps the full circle, so a round shaft still fits.",
+        "The flat top is the neater look: the point is trimmed level with the circle, leaving a bridge of 0.41 × diameter."
+       ],
+       "sources": [
+        {
+         "name": "Hackaday: designing to remove supports",
+         "url": "https://hackaday.com/2022/12/05/designing-to-remove-supports"
+        },
+        {
+         "name": "UltiMaker: design for FFF",
+         "url": "https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#teardrop"
+      },
+      {
+       "id": "arch",
+       "name": "Window or doorway",
+       "say": "A wide opening in a standing wall works like masonry: the header shape decides whether it can carry itself while being built.",
+       "rules": [
+        "A flat header is a bridge. It is the simplest answer until it passes your bridge limit.",
+        "A round arch is steep at the sides but goes flat at the crown, so only small ones print clean.",
+        "A pointed arch stays inside 45° when its radius is 1.7 × the span.",
+        "A gable at 45° always works and costs half the span in height."
+       ],
+       "sources": [
+        {
+         "name": "UltiMaker: design for FFF",
+         "url": "https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/"
+        },
+        {
+         "name": "Bambu Lab wiki: bridge settings",
+         "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/bridge"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#arch"
+      },
+      {
+       "id": "feet",
+       "name": "Stacking feet",
+       "say": "Feet under a part leave gaps that the floor has to cross. The Gridfinity foot closes that gap with two 45° slopes, so the floor starts on solid material.",
+       "rules": [
+        "The profile from the bed up is 0.8 mm out at 45°, 1.8 mm straight, then 2.15 mm out at 45°. Total 4.75 mm.",
+        "The same slopes guide one part into the other when stacking.",
+        "Turned over, as a baseplate or a tray floor, the same grid faces up and prints with no overhang."
+       ],
+       "sources": [
+        {
+         "name": "Gridfinity Rebuilt: spec profile constants",
+         "url": "https://github.com/kennetek/gridfinity-rebuilt-openscad/blob/main/src/core/standard.scad"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#feet"
+      },
+      {
+       "id": "thread",
+       "name": "Printed threads",
+       "say": "Print threads with the axis upright. A standard 60° thread leans 60° from vertical, so a custom thread with 45° flanks comes out cleaner.",
+       "rules": [
+        "Threads under M5 are not worth printing. Use a heat-set insert.",
+        "Coarse pitch helps: more layers per turn. Aim for at least 10.",
+        "An upright bolt is weak in tension across its layers, so use it for caps and knobs, not for load."
+       ],
+       "sources": [
+        {
+         "name": "UltiMaker: design for FFF",
+         "url": "https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#thread"
+      }
+     ]
+    },
+    {
+     "name": "Bridge it",
+     "items": [
+      {
+       "id": "groove",
+       "name": "Recess on the bed face",
+       "say": "A groove or pocket underneath has a ceiling. Narrow ones bridge. Wide ones need sloped sides or a rib to cut the span.",
+       "rules": [
+        "Under 5 mm looks good, up to 10 mm is dependable, past that sags.",
+        "Each millimetre of depth taken as a 45° chamfer removes 2 mm of span.",
+        "One 1.2 mm rib halves the span and usually disappears in use."
+       ],
+       "sources": [
+        {
+         "name": "UltiMaker: design for FFF",
+         "url": "https://ultimaker.com/learn/design-for-fff-3d-printing-maximize-your-success/"
+        },
+        {
+         "name": "Bambu Lab wiki: bridge settings",
+         "url": "https://wiki.bambulab.com/en/software/bambu-studio/parameter/bridge"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#groove"
+      },
+      {
+       "id": "counterbore",
+       "name": "Screw hole over a pocket",
+       "say": "When a screw head pocket faces the bed, the small hole above it starts in mid-air. Two extra layers fix it.",
+       "rules": [
+        "Layer one bridges the pocket and leaves a slot as wide as the screw. Layer two crosses it and leaves a square. The round hole then has edges to sit on.",
+        "Or close the pocket with one full skin and drill it out.",
+        "If the screw allows it, a countersink at 45° needs nothing extra.",
+        "Bambu Studio 2.8 added “Bridge counterbore holes” to do this for you. One user found its partial mode left the bridge out in the 2.8.1 beta, so look at the preview."
+       ],
+       "sources": [
+        {
+         "name": "Hackaday: bores without support",
+         "url": "https://hackaday.com/2023/05/28/3d-printing-bores-without-support"
+        },
+        {
+         "name": "Hackaday: floating holes",
+         "url": "https://hackaday.com/2020/05/17/look-ma-no-support-for-my-floating-holes"
+        },
+        {
+         "name": "OrcaSlicer wiki: bridging",
+         "url": "https://www.orcaslicer.com/wiki/print_settings/quality/quality_settings_bridging"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#counterbore"
+      },
+      {
+       "id": "boss",
+       "name": "Screw boss on a wall",
+       "say": "A boss halfway up a wall starts in mid-air. Let it grow out of the wall at 45° instead.",
+       "rules": [
+        "Sweep the boss back into the wall at 45°. It uses little material and stiffens the boss.",
+        "If the wall is short, run the boss straight down to the floor.",
+        "Leave 1.6 mm of wall around a heat-set insert."
+       ],
+       "sources": [
+        {
+         "name": "Hackaday: designing to remove supports",
+         "url": "https://hackaday.com/2022/12/05/designing-to-remove-supports"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#boss"
+      }
+     ]
+    },
+    {
+     "name": "Moving parts",
+     "items": [
+      {
+       "id": "hinge",
+       "name": "Print-in-place hinge",
+       "say": "Printed open and flat, both leaves sit on the bed. The parts to watch are the underside of the barrel and the pin floating inside its hole.",
+       "rules": [
+        "Cone pins hold themselves up at 45° and centre the hinge as it wears. A straight pin has to bridge each knuckle.",
+        "Fill the lower quarter of the barrel with 45° sides so it sits flat on the bed.",
+        "On an X1C test, 0.25 mm gaps were best, 0.2 turned stiffly and 0.15 fused.",
+        "For the leaves to close flat, put the pivot on the closing face."
+       ],
+       "sources": [
+        {
+         "name": "Fab Academy Singapore: X1C and MK4 tests",
+         "url": "https://fabacademy.org/2025/labs/singapore/group.assignments/wk05_group.html"
+        },
+        {
+         "name": "Sovol: print-in-place clearances",
+         "url": "https://www.sovol3d.com/blogs/news/print-in-place-3d-printing-how-to-design-hinges-joints-and-moving-parts-that-actually-work"
+        },
+        {
+         "name": "JLC3DP: why print-in-place hinges fuse",
+         "url": "https://jlc3dp.com/blog/print-in-place-hinge"
+        },
+        {
+         "name": "MIT HTMAA 2023: clearance test",
+         "url": "https://fab.cba.mit.edu/classes/863.23/EECS/people/Group/week3/"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#hinge"
+      },
+      {
+       "id": "slider",
+       "name": "Captive slider",
+       "say": "A slide that prints inside its own rail. Square lips hang in the air. Leaning rails hold the slider just as well and support themselves.",
+       "rules": [
+        "Keep the slider flat on the bed and lean the rails over it at 45° or less.",
+        "The gap leans too, so a given clearance is a little tighter than the same gap in a straight wall.",
+        "Chamfer the bed edges of both parts or first-layer flare will weld them."
+       ],
+       "sources": [
+        {
+         "name": "Fab Academy Singapore: X1C and MK4 tests",
+         "url": "https://fabacademy.org/2025/labs/singapore/group.assignments/wk05_group.html"
+        },
+        {
+         "name": "Sovol: print-in-place clearances",
+         "url": "https://www.sovol3d.com/blogs/news/print-in-place-3d-printing-how-to-design-hinges-joints-and-moving-parts-that-actually-work"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#slider"
+      },
+      {
+       "id": "latch",
+       "name": "Snap latch",
+       "say": "The catch under a hook is an overhang when the arm stands up. Lying flat removes the overhang and makes the arm far stronger.",
+       "rules": [
+        "Printed flat, the arm bends along its layers. Standing, it bends across them and can snap at the root.",
+        "Long and thin beats short and thick. Doubling the length cuts the strain to a quarter.",
+        "Round the root to at least half the arm thickness.",
+        "If it must stand, keep the catch at 45°. It then lets go under a hard pull, which can be useful."
+       ],
+       "sources": [
+        {
+         "name": "Hubs: snap-fit joints",
+         "url": "https://hubs.com/knowledge-base/how-design-snap-fit-joints-3d-printing"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#latch"
+      },
+      {
+       "id": "flex",
+       "name": "Living hinge",
+       "say": "A thin strip that bends. Keep it on the bed and it is just two layers, laid down in one pass.",
+       "rules": [
+        "0.4 to 0.6 mm thick, and never fewer than two layers.",
+        "Run the print lines across the hinge, from plate to plate, not along the fold.",
+        "Best in TPU or nylon. PLA cracks after a few bends. PETG lasts a little longer, so treat it as a fold-once part."
+       ],
+       "sources": [
+        {
+         "name": "Hubs: living hinges",
+         "url": "https://www.hubs.com/knowledge-base/how-design-living-hinges-3d-printing/"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#flex"
+      }
+     ]
+    },
+    {
+     "name": "Build in the help",
+     "items": [
+      {
+       "id": "fins",
+       "name": "Snap-off fins",
+       "say": "When the shape cannot change, draw your own support: thin fins that stop one layer short, so they hold the plastic up and then snap away.",
+       "rules": [
+        "Stop the fin one layer below the part (0.2 mm). At zero it welds. At two layers it comes off easier but leaves a rougher face.",
+        "Fins 0.8 to 1.2 mm thick, with a slightly wider foot on the bed.",
+        "Keep 0.4 to 0.8 mm between a fin and any wall beside it.",
+        "Space the fins by your bridge limit, closer where the face shows."
+       ],
+       "sources": [
+        {
+         "name": "Dreaming3D: supports in CAD",
+         "url": "https://dreaming3d.net/blogs/news/stop-fighting-your-slicer-design-your-own-supports-in-cad"
+        },
+        {
+         "name": "GrabCAD: design your own supports",
+         "url": "https://grabcad.com/tutorials/how-to-design-your-own-support-structures-for-fdm-printing"
+        }
+       ],
+       "url": "https://woodwerd.github.io/know-3d-printing/support-free/#fins"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
